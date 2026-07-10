@@ -23,6 +23,14 @@ import { Address } from './Address';
 const Hash512 = 64;
 
 /**
+ * PQC (ML-DSA-44, FIPS 204) public key size in hex characters (1312 bytes).
+ * The post-quantum Catapult fork replaces the 32-byte ed25519 public key with
+ * a 1312-byte ML-DSA-44 public key. Address derivation is size-agnostic
+ * (sha3_256 of the full key), so only length validation needs to change.
+ */
+const MlDsaPublicKeyHexSize = 2624;
+
+/**
  * The public account structure contains account's address and public key.
  */
 export class PublicAccount {
@@ -49,7 +57,7 @@ export class PublicAccount {
      * @returns {PublicAccount}
      */
     static createFromPublicKey(publicKey: string, networkType: NetworkType): PublicAccount {
-        if (publicKey == null || (publicKey.length !== 64 && publicKey.length !== 66)) {
+        if (publicKey == null || (publicKey.length !== 64 && publicKey.length !== 66 && publicKey.length !== MlDsaPublicKeyHexSize)) {
             throw new Error('Not a valid public key');
         }
         const address = Address.createFromPublicKey(publicKey, networkType);

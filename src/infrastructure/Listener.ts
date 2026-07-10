@@ -570,9 +570,9 @@ export class Listener implements IListener {
             dto.block.transactionsHash,
             dto.block.receiptsHash,
             dto.block.stateHash,
-            dto.block.proofGamma,
-            dto.block.proofScalar,
-            dto.block.proofVerificationHash,
+            // PQC iVRF proof (replaces ECVRF gamma/scalar/verificationHash)
+            (dto.block as any).iVrfProofLeaf,
+            (dto.block as any).iVrfProofPath,
             dto.block.beneficiaryAddress ? DtoMapping.toAddress(dto.block.beneficiaryAddress) : undefined,
         );
     }

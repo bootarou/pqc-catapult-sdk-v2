@@ -117,9 +117,11 @@ export class BlockHttp extends Http implements BlockRepository {
             dto.block.transactionsHash,
             dto.block.receiptsHash,
             dto.block.stateHash,
-            dto.block.proofGamma,
-            dto.block.proofScalar,
-            dto.block.proofVerificationHash,
+            // PQC iVRF proof (replaces ECVRF gamma/scalar/verificationHash).
+            // The generated openapi DTO still carries the ECVRF field names, so read the
+            // post-quantum fields from the raw block object.
+            (dto.block as any).iVrfProofLeaf,
+            (dto.block as any).iVrfProofPath,
             DtoMapping.toAddress(dto.block.beneficiaryAddress),
             dto.meta.transactionsCount,
             dto.meta.statementsCount,

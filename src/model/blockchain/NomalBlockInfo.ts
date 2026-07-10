@@ -40,9 +40,8 @@ export class NormalBlockInfo {
      * @param height
      * @param timestamp
      * @param difficulty
-     * @param proofGamma
-     * @param proofScalar
-     * @param proofVerificationHash
+     * @param iVrfProofLeaf
+     * @param iVrfProofPath
      * @param feeMultiplier
      * @param previousBlockHash
      * @param blockTransactionsHash
@@ -137,17 +136,16 @@ export class NormalBlockInfo {
          */
         public readonly stateHash: string,
         /**
-         * The proof gamma.
+         * The PQC iVRF revealed leaf for this block index (32-byte hash, hex).
+         * Replaces the ed25519 ECVRF proof gamma.
          */
-        public readonly proofGamma: string,
+        public readonly iVrfProofLeaf: string,
         /**
-         * The proof scalar.
+         * The PQC iVRF Merkle authentication path (sibling hashes leaf→root, hex).
+         * Trailing entries are zero-padded to the max tree depth. Replaces the
+         * ECVRF proof scalar and verification hash.
          */
-        public readonly proofScalar: string,
-        /**
-         * The proof verification hash.
-         */
-        public readonly proofVerificationHash: string,
+        public readonly iVrfProofPath: string,
         /**
          * The beneficiary address.
          */
