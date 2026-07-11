@@ -101,7 +101,8 @@ export class AccountKeyLinkTransaction extends Transaction {
         transactionInfo?: TransactionInfo,
     ) {
         super(TransactionType.ACCOUNT_KEY_LINK, networkType, version, deadline, maxFee, signature, signer, transactionInfo);
-        Convert.validateHexString(linkedPublicKey, 64, 'Invalid linkedPublicKey');
+        // PQC: linked account keys are ML-DSA-44 public keys (1312 B = 2624 hex)
+        Convert.validateHexString(linkedPublicKey, 2624, 'Invalid linkedPublicKey');
     }
 
     /**

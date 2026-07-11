@@ -103,7 +103,8 @@ export class VotingKeyLinkTransaction extends Transaction {
         transactionInfo?: TransactionInfo,
     ) {
         super(TransactionType.VOTING_KEY_LINK, networkType, version, deadline, maxFee, signature, signer, transactionInfo);
-        Convert.validateHexString(linkedPublicKey, 64, 'Invalid linkedPublicKey');
+        // PQC: voting keys are ML-DSA-44 public keys (1312 B = 2624 hex)
+        Convert.validateHexString(linkedPublicKey, 2624, 'Invalid linkedPublicKey');
     }
 
     /**

@@ -97,7 +97,8 @@ export class NodeKeyLinkTransaction extends Transaction {
     ) {
         super(TransactionType.NODE_KEY_LINK, networkType, version, deadline, maxFee, signature, signer, transactionInfo);
 
-        Convert.validateHexString(linkedPublicKey, 64, 'Invalid linkedPublicKey');
+        // PQC: node keys are ML-DSA-44 public keys (1312 B = 2624 hex)
+        Convert.validateHexString(linkedPublicKey, 2624, 'Invalid linkedPublicKey');
     }
 
     /**
