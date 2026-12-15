@@ -157,6 +157,8 @@ export enum TransactionType {
      */
     VRF_KEY_LINK = 16963,
 
+    VRF_KEY_RESERVATION = 17219,
+
     /**
      * Link voting key transaction
      * @type {number}

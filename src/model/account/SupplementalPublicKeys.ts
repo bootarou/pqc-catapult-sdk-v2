@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { UInt64 } from '../UInt64';
 import { AccountLinkPublicKey } from './AccountLinkPublicKey';
 import { AccountLinkVotingKey } from './AccountLinkVotingKey';
 
@@ -41,5 +42,8 @@ export class SupplementalPublicKeys {
          * Voting linked keys
          */
         public readonly voting?: AccountLinkVotingKey[],
+        public readonly vrfActivationHeight?: UInt64,
+        public readonly nextVrf?: AccountLinkPublicKey,
+        public readonly nextVrfActivationHeight?: UInt64,
     ) {}
 }

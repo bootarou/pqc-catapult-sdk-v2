@@ -50,6 +50,7 @@ import {
     TransferTransaction,
     VotingKeyLinkTransaction,
     VrfKeyLinkTransaction,
+    VrfKeyReservationTransaction,
 } from '../../model/transaction';
 
 /**
@@ -440,6 +441,21 @@ const CreateStandaloneTransactionFromDTO = (transactionDTO, transactionInfo): Tr
                 NamespaceId.createFromEncoded(transactionDTO.targetNamespaceId),
                 transactionDTO.valueSizeDelta,
                 Convert.hexToUint8(transactionDTO.value),
+                signature,
+                signer,
+                transactionInfo,
+            ).setPayloadSize(transactionDTO.size);
+        case TransactionType.VRF_KEY_RESERVATION:
+            return new VrfKeyReservationTransaction(
+                networkType,
+                version,
+                deadline,
+                maxFee,
+                transactionDTO.nextRoot,
+                transactionDTO.previousRoot,
+                UInt64.fromNumericString(transactionDTO.previousActivationHeight),
+                transactionDTO.previousNextRoot,
+                UInt64.fromNumericString(transactionDTO.previousNextActivationHeight),
                 signature,
                 signer,
                 transactionInfo,

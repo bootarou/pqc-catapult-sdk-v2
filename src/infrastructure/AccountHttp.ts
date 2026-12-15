@@ -110,6 +110,11 @@ export class AccountHttp extends Http implements AccountRepository {
      * @returns AccountInfo model
      */
     public static toAccountInfo(dto: AccountInfoDTO): AccountInfo {
+        const keys = dto.account.supplementalPublicKeys as typeof dto.account.supplementalPublicKeys & {
+            vrfActivationHeight?: string;
+            nextVrf?: { publicKey: string };
+            nextVrfActivationHeight?: string;
+        };
         return new AccountInfo(
             dto.account.version || 1,
             dto.id,
@@ -133,6 +138,9 @@ export class AccountHttp extends Http implements AccountRepository {
                           (v) => new AccountLinkVotingKey(v.publicKey, v.startEpoch, v.endEpoch),
                       )
                     : undefined,
+                keys.vrfActivationHeight === undefined ? undefined : UInt64.fromNumericString(keys.vrfActivationHeight),
+                keys.nextVrf?.publicKey ? new AccountLinkPublicKey(keys.nextVrf.publicKey) : undefined,
+                keys.nextVrfActivationHeight === undefined ? undefined : UInt64.fromNumericString(keys.nextVrfActivationHeight),
             ),
             dto.account.activityBuckets.map((bucket) => {
                 return new ActivityBucket(
